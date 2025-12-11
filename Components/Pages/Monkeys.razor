@@ -1,24 +1,41 @@
 ﻿@page "/monkeys"
 
-<h3>Monkeys List</h3>
+<h3>Monkey List</h3>
 
 @if (monkeys.Count == 0)
 {
-    <p>No monkeys available.</p>
+    <p style="color: red; font-weight: bold;">No monkeys found</p>
 }
 else
 {
-    <div style="display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+
         @foreach (var monkey in monkeys)
         {
-            <div style="border: 1px solid #ccc; padding: 15px; width: 350px; border-radius: 8px;">
-                <img src="@monkey.Image" alt="@monkey.Name" width="300" />
-                <p><strong>Name:</strong> @monkey.Name</p>
-                <p><strong>Location:</strong> @monkey.Location</p>
+            <div style="
+                        width: 260px;
+                        border: 1px solid #ccc;
+                        border-radius: 10px;
+                        padding: 15px;
+                        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+                        text-align: center;
+                        ">
+
+                <img src="@monkey.Image" alt="@monkey.Name" width="230"
+                     style="border-radius: 8px;" />
+
+                <h4 style="margin-top: 10px;">@monkey.Name</h4>
+                <p style="color: gray;">@monkey.Location</p>
+
             </div>
         }
     </div>
 }
+
+<p>
+    More monkeys available on this
+    <a href="https://github.com/jamesmontemagno/app-monkeys">link</a>.
+</p>
 
 @code {
     public class Monkey
